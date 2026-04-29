@@ -162,7 +162,8 @@ send_reliable() {
     fi
     
     echo "⚠️ 第${attempt}次发送失败"
-    [ $attempt -lt $max_retry ] && sleep 5
+    # 指数退避: 2^attempt 秒 (2, 4, 8...)
+    [ $attempt -lt $max_retry ] && sleep $((2 ** attempt))
   done
   
   echo "❌ $agent ${max_retry}次发送均失败，需人工介入"
